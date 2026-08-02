@@ -14,7 +14,9 @@ using namespace mclip::net;
 void BindPacketBuilder(py::module_& m) {
     py::class_<PacketBuilder>(m, "PacketBuilder")
     .def(py::init<>())
-    .def("write_uint8",&PacketBuilder::WriteUInt8);
+    .def("write_uint8",&PacketBuilder::WriteUInt8)
+    .def("add_field",&PacketBuilder::AddField)
+    .def("set_packet_id",&PacketBuilder::SetPacketId);
 }
 
 PYBIND11_MODULE(McLiP, m)

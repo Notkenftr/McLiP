@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cstdint>
+#include <span>
 #include <string>
 #include <vector>
 
@@ -16,8 +17,10 @@ namespace mclip::net {
     public:
         PacketBuilder() = default;
         void WriteUInt8(uint8_t value);
+        void SetPacketId(uint8_t packetId);
+        void AddField(std::span<const uint8_t> bytes);
     private:
-        std::vector<uint8_t> bytes_;
+        std::vector<uint8_t> packet_data;
     };
 
 
