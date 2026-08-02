@@ -12,15 +12,23 @@
 #include <string>
 #include <vector>
 
+#include "../types/Packet.h"
+
 namespace mclip::net {
     class PacketBuilder {
     public:
         PacketBuilder() = default;
-        void WriteUInt8(uint8_t value);
-        void SetPacketId(uint8_t packetId);
-        void AddField(std::span<const uint8_t> bytes);
+        void AddPacket(types::Packet packet);
+        void BuildNoLength();
+        void BuildNoCompress();
+        void BuildCompress();
+        void Build();
+
+        types::Packet GetPacket();
+
+        void Clear();
     private:
-        std::vector<uint8_t> packet_data;
+        types::Packet packet;
     };
 
 
