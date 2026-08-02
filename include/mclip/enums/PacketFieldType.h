@@ -4,7 +4,7 @@
 
 #ifndef MCLIP_PACKETFIELDTYPE_H
 #define MCLIP_PACKETFIELDTYPE_H
-
+#include <cstdint>
 
 namespace mclip::enums {
     enum class PacketFieldType : uint8_t
