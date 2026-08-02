@@ -8,4 +8,11 @@ namespace mclip::net {
     void PacketBuilder::AddPacket(types::Packet packet) {
         this->packet = packet;
     }
+
+    void PacketBuilder::BuildNoLength() {
+
+    }
+    void PacketBuilder::BuildNoCompress() {}
+    void PacketBuilder::BuildCompress() {}
+    void PacketBuilder::Build() {}
 }
