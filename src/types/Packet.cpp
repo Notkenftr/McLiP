@@ -4,12 +4,19 @@
 
 #include "../../include/mclip/types/Packet.h"
 
+#include "../../include/mclip/enums/PacketFieldType.h"
+#include "../../include/mclip/types/PacketField.h"
+
 namespace mclip::types {
     void Packet::SetPacketId(uint8_t packet_id) {
         this->packet_id = packet_id;
     }
 
-    void Packet::AddField(std::span<const uint8_t> bytes)
+    void Packet::AddField(PacketField field) {
+
+    }
+
+    void Packet::AddRawField(std::span<const uint8_t> bytes)
     {
         packet_data.emplace_back(
             bytes.begin(),

@@ -21,10 +21,12 @@ void BindPacket(py::module_& m)
             "set_packet_id",
             &Packet::SetPacketId
         )
-
         .def(
             "add_field",
-            &Packet::AddField
+            &Packet::AddField)
+        .def(
+            "add_raw_field",
+            &Packet::AddRawField
         )
 
         .def(

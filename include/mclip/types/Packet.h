@@ -9,12 +9,15 @@
 #include <span>
 #include <vector>
 
+#include "PacketField.h"
+
 namespace mclip::types {
     class Packet {
     public:
         Packet() = default;
         void SetPacketId(uint8_t packet_id);
-        void AddField(std::span<const uint8_t> bytes);
+        void AddField(PacketField field);
+        void AddRawField(std::span<const uint8_t> bytes);
 
         uint8_t GetPacketId();
         uint8_t GetPacketDataLength();
