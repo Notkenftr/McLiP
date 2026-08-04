@@ -14,6 +14,8 @@ namespace mclip::types {
         void SetFieldType(enums::PacketFieldType type);
         template<typename T>
         void AddValue(T value);
+        enums::PacketFieldType GetFieldType();
+        std::any GetValue();
     private:
         enums::PacketFieldType type;
         std::any value;
