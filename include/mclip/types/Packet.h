@@ -21,10 +21,12 @@ namespace mclip::types {
 
         uint8_t GetPacketId();
         uint8_t GetPacketDataLength();
-        std::vector<std::vector<uint8_t>> GetPacketFieldArray();
+        std::vector<PacketField> GetPacketFieldArray();
+
     private:
         uint8_t packet_id;
         std::vector<std::vector<uint8_t>> packet_data;
+        std::vector<PacketField> packet_fields;
 
     };
 }

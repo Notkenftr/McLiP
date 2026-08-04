@@ -13,4 +13,13 @@ namespace mclip::types {
     void PacketField::AddValue(T value) {
         this->value = value;
     }
+
+    enums::PacketFieldType PacketField::GetFieldType() {
+        return this->type;
+    }
+
+    std::any PacketField::GetValue() {
+        return this->value;
+    }
+
 }

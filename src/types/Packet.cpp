@@ -13,7 +13,7 @@ namespace mclip::types {
     }
 
     void Packet::AddField(PacketField field) {
-
+        this->packet_fields.push_back(field);
     }
 
     void Packet::AddRawField(std::span<const uint8_t> bytes)
@@ -32,7 +32,7 @@ namespace mclip::types {
         return this->packet_data.size();
     }
 
-    std::vector<std::vector<uint8_t> > Packet::GetPacketFieldArray() {
-        return this->packet_data;
+    std::vector<PacketField> Packet::GetPacketFieldArray() {
+        return this->packet_fields;
     }
 }
